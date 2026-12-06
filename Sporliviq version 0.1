@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="theme-color" content="#111923">
+
+<title>SPORLIVIQ</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+margin:0;
+
+background:#111923;
+
+color:#f4f6f7;
+
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+
+}
+
+header{padding:24px}
+
+.brand{
+
+color:#7ce0b1;
+
+font-size:25px;
+
+font-weight:900;
+
+letter-spacing:3px;
+
+}
+
+small,p{color:#a8b5c2;line-height:1.6}
+
+main{padding:20px;max-width:900px;margin:auto}
+
+h1{font-size:38px;letter-spacing:-1.5px}
+
+h2{font-size:25px}
+
+.accent{color:#7ce0b1}
+
+button{
+
+font:inherit;
+
+cursor:pointer;
+
+border:0;
+
+border-radius:14px;
+
+padding:15px;
+
+}
+
+.primary{
+
+background:#7ce0b1;
+
+color:#111923;
+
+font-weight:800;
+
+width:100%;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,minmax(0,1fr));
+
+gap:12px;
+
+}
+
+.tile{
+
+background:#283541;
+
+color:white;
+
+text-align:left;
+
+min-height:125px;
+
+border:1px solid #34434e;
+
+}
+
+.symbol{font-size:28px;display:block;margin-bottom:16px}
+
+nav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+right:0;
+
+background:#18232e;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:12px 4px calc(12px + env(safe-area-inset-bottom));
+
+border-top:1px solid #34434e;
+
+}
+
+nav button{
+
+background:transparent;
+
+color:#7ce0b1;
+
+font-size:12px;
+
+padding:8px;
+
+}
+
+.panel{
+
+background:#283541;
+
+padding:20px;
+
+border-radius:18px;
+
+margin:14px 0;
+
+}
+
+.secondary{
+
+background:#283541;
+
+color:#7ce0b1;
+
+}
+
+#app{padding-bottom:100px}
+
+label{display:block;padding:12px 0}
+
+input{accent-color:#7ce0b1}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">SPORLIVIQ</div>
+
+<small>PERFORM IN LIFE. PERFORM IN SPORT.</small>
+
+</header>
+
+<main id="app"></main>
+
+<nav id="nav" hidden>
+
+<button onclick="home()">Home</button>
+
+<button onclick="explore()">Explore</button>
+
+<button onclick="create()">+ Create</button>
+
+<button onclick="section(4)">Planner</button>
+
+<button onclick="profile()">Profile</button>
+
+</nav>
+
+<script>
+
+const app=document.getElementById('app');
+
+const nav=document.getElementById('nav');
+
+const features=[
+
+['Gym','🏋️','Workouts and personal records'],
+
+['Cricket','🏏','Training and match performance'],
+
+['Nutrition','🥗','Meals and nutrition goals'],
+
+['Recovery','💚','Sleep, rest and readiness'],
+
+['Planner','📅','Your weekly schedule'],
+
+['Finances','💳','Budgets and savings goals'],
+
+['Daily tasks','✓','Habits and daily priorities'],
+
+['Progress','📈','Performance and achievements']
+
+];
+
+let visible=features.map((_,i)=>i);
+
+try{
+
+const saved=JSON.parse(localStorage.getItem('widgets'));
+
+if(Array.isArray(saved)){
+
+visible=saved.filter(i=>Number.isInteger(i)&&features[i]);
+
+}
+
+}catch(e){}
+
+function welcome(){
+
+nav.style.display='none';
+
+app.innerHTML=`
+
+<small>YOUR PERFORMANCE HUB</small>
+
+<h1>Perform in life.<br>
+
+<span class="accent">Perform in sport.</span></h1>
+
+<p>Train smarter. Live better. Achieve more.</p>
+
+<div class="panel">
+
+<h2>Everything in one place.</h2>
+
+<p>Fitness, sport, nutrition, recovery,
+
+planning and finances.</p>
+
+</div>
+
+<button class="primary" onclick="home()">
+
+Get started →</button>`;
+
+}
+
+function tiles(items){
+
+return '<div class="grid">'+items.map(i=>`
+
+<button class="tile" onclick="section(${i})">
+
+<span class="symbol">${features[i][1]}</span>
+
+<strong>${features[i][0]}</strong>
+
+</button>`).join('')+'</div>';
+
+}
+
+function home(){
+
+nav.style.display='flex';
+
+app.innerHTML=`
+
+<small>${new Date().toLocaleDateString('en-AU',
+
+{weekday:'long',day:'numeric',month:'long'})}</small>
+
+<h2>Your dashboard</h2>
+
+<p>Every day is an opportunity to improve.</p>
+
+<div class="panel">
+
+<small>DAILY FOCUS</small>
+
+<h2 class="accent">Be better than yesterday.</h2>
+
+</div>
+
+${tiles(visible)}
+
+<br>
+
+<button class="secondary" onclick="customise()">
+
+⚙ Customise dashboard</button>`;
+
+}
+
+function explore(){
+
+app.innerHTML='<h2>Explore</h2>'+
+
+'<p>Your complete performance hub.</p>'+
+
+tiles(features.map((_,i)=>i));
+
+}
+
+function section(i){
+
+const f=features[i];
+
+app.innerHTML=`
+
+<button class="secondary" onclick="home()">← Home</button>
+
+<h1>${f[1]} ${f[0]}</h1>
+
+<p>${f[2]}</p>
+
+<div class="panel">
+
+<h2>Coming next</h2>
+
+<p>We're building this feature in the next
+
+development stages.</p>
+
+</div>`;
+
+}
+
+function customise(){
+
+app.innerHTML=`
+
+<h2>Customise dashboard</h2>
+
+<p>Choose which sections appear on your home screen.</p>
+
+<div class="panel">
+
+${features.map((f,i)=>`
+
+<label><input type="checkbox" value="${i}"
+
+${visible.includes(i)?'checked':''}>
+
+${f[1]} ${f[0]}</label>`).join('')}
+
+</div>
+
+<button class="primary" onclick="saveWidgets()">
+
+Save dashboard</button>`;
+
+}
+
+function saveWidgets(){
+
+visible=[...app.querySelectorAll('input:checked')]
+
+.map(x=>Number(x.value));
+
+try{
+
+localStorage.setItem('widgets',JSON.stringify(visible));
+
+}catch(e){}
+
+home();
+
+}
+
+function create(){
+
+app.innerHTML='<h2>Create new</h2>'+
+
+'<p>Choose a feature to get started.</p>'+
+
+tiles(features.map((_,i)=>i));
+
+}
+
+function profile(){
+
+app.innerHTML=`
+
+<h2>Your profile</h2>
+
+<div class="panel">
+
+<h3>SPORLIVIQ Member</h3>
+
+<p>Version 0.1 — Development</p>
+
+<p>Account creation will be added later.</p>
+
+</div>
+
+<button class="secondary" onclick="customise()">
+
+Dashboard settings</button>`;
+welcome();
+
+</script>
+
+</body>
+
+</html>
