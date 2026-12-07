@@ -1,0 +1,20 @@
+SPORLIVIQ Ultimate — Stage 10 release candidate
+
+Do not overwrite V10. Back up your existing account from the app first.
+1. Extract this ZIP. Upload ultimate.html, ultimate.webmanifest, ultimate-sw.js and both PNG icons to the root of your existing GitHub repository. Do not upload this guide or SQL unless you want them public.
+2. In Supabase Authentication URL configuration allow https://matthewb1904.github.io/sporliviq/ultimate.html for password recovery. Disable public signups in Authentication settings after confirming existing accounts work; create new users manually. Hiding the signup button alone is not security.
+3. Open https://matthewb1904.github.io/sporliviq/ultimate.html and log in. Confirm existing data, then test adding/editing a disposable task and syncing across devices. Keep V10 as fallback; both versions use the same cloud row, so avoid editing concurrently.
+4. Family sharing: review sharing.sql and run once in Supabase SQL Editor only if tables do not already exist. Before sharing real data, test with three accounts: owner, member, unrelated user. Verify unrelated users cannot read/write items or membership; remove member and verify access revoked. Audit existing private table RLS separately. No live database checks were performed here.
+5. iPhone Safari: Share > Add to Home Screen. Android: browser install menu. Test offline only after online login and caching. Offline access is best effort; never assume a pending change is synced. Export JSON backup before resolving conflicts. Local cache is not encrypted by this app; avoid shared devices. CSV and JSON exports contain private information.
+
+Validation: inline JavaScript and service worker parse with Node. No live browser, device, or Supabase integration tests. SQL reviewed statically, not executed. Service worker caches only application assets, not API responses. Existing CDN dependency is unpinned and may fail offline. Provisional SL icon, not final brand identity.
+
+Outstanding: full multi-week programs, exercise demonstrations, workout timers/progression, advanced cricket logs and speed, allergy/pantry filtering, annual/debt reports, habit streaks, advanced charts, direct sharing/leaderboards, secure photo storage, account deletion, full accessibility and content review. This is a release candidate, not a fully completed or security-certified Ultimate Edition. No new paid service or live AI added.
+
+Stage 11 RC2: added standalone workout rest timer, manual delivery/speed log and annual actual cash flow report. Fixed prototype-key collisions in strength summaries and invalid pending-cache selection. New records use stage11 within the existing private JSON row. Delivery log is separate from match totals to avoid double counting. Remaining features listed above are still outstanding except these additions. Do not deploy as a final release before live testing. No database migration changes.
+
+RC3 adds multi-week template builder, ingredient screening, pantry matching, habit streaks and debt payoff estimates. These are not live-tested.
+
+RC4: Optional photos.sql creates a private photo bucket. Run once after reviewing existing storage policies. Test with two accounts before uploading personal photos. Photos are not included in JSON backups; delete photos before administrator account deletion. Leaderboard counts recent completed challenge posts, not verified scores. Password changes may require reauthentication. Exercise demonstrations and direct content sharing remain outstanding. Do not deploy as a finished release until live testing is complete.
+
+RC5: adds schematic technique pages, direct recipe and saved-plan sharing with explicit confirmation, keyboard focus and navigation improvements. Illustrations cover selected movement patterns only; other exercises retain text instructions. Saved plans may include non-workout content: review before sharing. Sharing text is limited to 4000 characters. Browser tests were attempted but blocked by administrator navigation policy. No live Supabase tests performed. Do not use real private data until isolation and storage tests pass.
